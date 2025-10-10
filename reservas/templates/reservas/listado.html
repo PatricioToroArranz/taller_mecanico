@@ -1,0 +1,95 @@
+{% extends 'reservas/base.html' %}
+
+{% block title %}Listado de Reservas{% endblock %}
+
+{% block content %}
+<style>
+    .page-header {
+        background: linear-gradient(90deg, #ff6b00 0%, #ff8c00 100%);
+        padding: 2rem;
+        border-radius: 10px;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    
+    .table-container {
+        background: #2d2d2d;
+        border-radius: 10px;
+        padding: 2rem;
+        overflow-x: auto;
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    th {
+        background: #ff6b00;
+        color: white;
+        padding: 1rem;
+        text-align: left;
+        font-weight: bold;
+    }
+    
+    td {
+        padding: 1rem;
+        border-bottom: 1px solid #444;
+    }
+    
+    tr:hover {
+        background: #3d3d3d;
+    }
+    
+    .no-reservas {
+        text-align: center;
+        padding: 3rem;
+        font-size: 1.2rem;
+        color: #999;
+    }
+</style>
+
+<div class="page-header">
+    <h1>📋 Listado de Reservas</h1>
+</div>
+
+<div class="table-container">
+    {% if reservas %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Marca Vehículo</th>
+                <th>Servicio</th>
+                <th>Fecha Reserva</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reserva in reservas %}
+            <tr>
+                <td>{{ reserva.id }}</td>
+                <td>{{ reserva.nombre_cliente }}</td>
+                <td>{{ reserva.marca_vehiculo }}</td>
+                <td>{{ reserva.descripcion_servicio }}</td>
+                <td>{{ reserva.fecha_reserva|date:"d/m/Y" }}</td>
+                <td>
+                    <a href="{% url 'eliminar_reserva' reserva.id %}" 
+                       class="btn btn-danger"
+                       onclick="return confirm('¿Está seguro de eliminar esta reserva?')">
+                        🗑️ Eliminar
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="no-reservas">
+        <p>No hay reservas registradas aún</p>
+        <a href="{% url 'crear_reserva' %}" class="btn btn-primary">Crear Primera Reserva</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
