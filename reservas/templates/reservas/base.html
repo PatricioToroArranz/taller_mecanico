@@ -1,24 +1,18 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Taller Mecánico{% endblock %}</title>
+    <meta charset="UTF-8"> <!-- Define la codificación de caracteres. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive. -->
+    <title>{% block title %}Taller Mecánico{% endblock %}</title> <!-- Título dinámico. -->
     <style>
         /* Estilos generales con temática de taller mecánico */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Arial', sans-serif;
             background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
             color: #ffffff;
             min-height: 100vh;
         }
-        
         /* Navbar estilo taller */
         .navbar {
             background: linear-gradient(90deg, #ff6b00 0%, #ff8c00 100%);
@@ -28,7 +22,6 @@
             top: 0;
             z-index: 1000;
         }
-        
         .navbar-container {
             max-width: 1200px;
             margin: 0 auto;
@@ -36,7 +29,6 @@
             justify-content: space-between;
             align-items: center;
         }
-        
         .navbar-brand {
             font-size: 1.8rem;
             font-weight: bold;
@@ -46,18 +38,15 @@
             align-items: center;
             gap: 10px;
         }
-        
         .navbar-brand::before {
             content: "🔧";
             font-size: 2rem;
         }
-        
         .navbar-menu {
             display: flex;
             gap: 1.5rem;
             list-style: none;
         }
-        
         .navbar-menu a {
             color: white;
             text-decoration: none;
@@ -66,49 +55,33 @@
             transition: all 0.3s;
             font-weight: 500;
         }
-        
         .navbar-menu a:hover {
             background: rgba(255, 255, 255, 0.2);
             transform: translateY(-2px);
         }
-        
         /* Container principal */
         .container {
             max-width: 1200px;
             margin: 2rem auto;
             padding: 0 2rem;
         }
-        
         /* Alertas de mensajes */
-        .messages {
-            list-style: none;
-            margin: 1rem 0;
-        }
-        
+        .messages { list-style: none; margin: 1rem 0; }
         .alert {
             padding: 1rem;
             border-radius: 8px;
             margin-bottom: 1rem;
             animation: slideIn 0.3s ease;
         }
-        
         .alert-success {
             background: #28a745;
             color: white;
             border-left: 4px solid #1e7e34;
         }
-        
         @keyframes slideIn {
-            from {
-                transform: translateX(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
         }
-        
         /* Botones generales */
         .btn {
             padding: 0.7rem 1.5rem;
@@ -120,32 +93,18 @@
             text-decoration: none;
             display: inline-block;
         }
-        
-        .btn-primary {
-            background: #ff6b00;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background: #ff8c00;
-            transform: scale(1.05);
-        }
-        
-        .btn-danger {
-            background: #dc3545;
-            color: white;
-        }
-        
-        .btn-danger:hover {
-            background: #c82333;
-        }
+        .btn-primary { background: #ff6b00; color: white; }
+        .btn-primary:hover { background: #ff8c00; transform: scale(1.05); }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-danger:hover { background: #c82333; }
     </style>
 </head>
 <body>
     <!-- Navbar con enlaces principales -->
     <nav class="navbar">
         <div class="navbar-container">
-            <a href="{% url 'inicio' %}" class="navbar-brand">Taller Mecánico Pro</a>
+            <a href="{% url 'inicio' %}" class="navbar-brand">Garage Record</a>
+            <!-- Enlace al inicio con ícono -->
             <ul class="navbar-menu">
                 <li><a href="{% url 'inicio' %}">🏠 Inicio</a></li>
                 <li><a href="{% url 'listado_reservas' %}">📋 Listado</a></li>
@@ -153,7 +112,6 @@
             </ul>
         </div>
     </nav>
-    
     <!-- Mensajes del sistema -->
     {% if messages %}
     <div class="container">
@@ -164,7 +122,6 @@
         </ul>
     </div>
     {% endif %}
-    
     <!-- Contenido dinámico -->
     <div class="container">
         {% block content %}

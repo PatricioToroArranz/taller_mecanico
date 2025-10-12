@@ -1,10 +1,10 @@
-{% extends 'reservas/base.html' %}
+{% extends 'reservas/base.html' %} <!-- Hereda la plantilla base. -->
 
-{% block title %}Inicio - Taller Mecánico{% endblock %}
+{% block title %}Inicio - Taller Mecánico{% endblock %} <!-- Título de la página. -->
 
 {% block content %}
 <style>
-    .hero {
+    .hero { /* Sección principal de bienvenida */
         text-align: center;
         padding: 4rem 2rem;
         background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 100%);
@@ -12,39 +12,33 @@
         box-shadow: 0 10px 30px rgba(255, 107, 0, 0.3);
         margin-bottom: 3rem;
     }
-    
     .hero h1 {
         font-size: 3rem;
         margin-bottom: 1rem;
         text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
     }
-    
     .hero p {
         font-size: 1.3rem;
         margin-bottom: 2rem;
     }
-    
     .features {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
         gap: 2rem;
         margin-top: 3rem;
     }
-    
     .feature-card {
         background: #2d2d2d;
         padding: 2rem;
         border-radius: 10px;
         text-align: center;
         transition: transform 0.3s;
-        border: 2px solid #ff6b00;
+        border: 2px solid #c2570c;
     }
-    
     .feature-card:hover {
         transform: translateY(-10px);
         box-shadow: 0 10px 20px rgba(255, 107, 0, 0.3);
     }
-    
     .feature-card h3 {
         color: #ff8c00;
         margin-bottom: 1rem;
@@ -53,11 +47,11 @@
 </style>
 
 <div class="hero">
-    <h1>🔧 Bienvenido al Taller Mecánico Pro</h1>
-    <p>Sistema de Gestión de Reservas</p>
+    <h1>⚙️🔧 Bienvenido a Garage Record</h1> <!-- Título principal. -->
+    <p>Sistema de Gestión de Reservas</p> <!-- Subtítulo. -->
     <a href="{% url 'crear_reserva' %}" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2rem;">
         Reservar Ahora
-    </a>
+    </a> <!-- Botón para crear una reserva. -->
 </div>
 
 <div class="features">

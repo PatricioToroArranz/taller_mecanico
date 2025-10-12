@@ -1,6 +1,6 @@
-{% extends 'reservas/base.html' %}
+{% extends 'reservas/base.html' %} <!-- Hereda la plantilla base. -->
 
-{% block title %}Crear Reserva{% endblock %}
+{% block title %}Crear Reserva{% endblock %} <!-- Título de la página. -->
 
 {% block content %}
 <style>
@@ -59,10 +59,10 @@
 </style>
 
 <div class="form-container">
-    <h1>➕ Nueva Reserva</h1>
+    <h1>➕ Nueva Reserva</h1> <!-- Título del formulario. -->
     
     <form method="POST">
-        {% csrf_token %}
+        {% csrf_token %} <!-- Token de seguridad para formularios Django. -->
         
         <div class="form-group">
             <label for="nombre_cliente">Nombre del Cliente:</label>
